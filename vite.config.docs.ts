@@ -34,9 +34,20 @@ export default defineConfig(({ command, mode }) => {
       alias: {
         "@": path.resolve(import.meta.dirname, "./"),
         "kui-vue": path.resolve(import.meta.dirname, "./components"),
+        // 文档站本身不安装 Yjs；指向本地 link 的编辑器依赖，保证优化后只有一份实例。
+        yjs: path.resolve(
+          import.meta.dirname,
+          "../kui-editor/packages/core/node_modules/yjs/dist/yjs.mjs",
+        ),
+        "y-protocols/awareness": path.resolve(
+          import.meta.dirname,
+          "../kui-editor/packages/core/node_modules/y-protocols/awareness.js",
+        ),
         // vue: `http://localhost:7005/js/vue/vue.esm-browser${isProd ? ".prod" : ""}.js`,
         // "kui-icons": `${import.meta.env.VITE_APP_IMPORT_URL}/js/kui-icons.esm.js`,
       },
+      // 本地 link 的 @kui-editor/vue 有自己的 node_modules，共享 Yjs 相关依赖避免多实例。
+      dedupe: ["yjs", "y-protocols", "lib0", "@tiptap/core", "@tiptap/pm"],
       extensions: [".js", ".ts", ".jsx", ".tsx", ".json", ".vue", "md"],
     },
     css: { preprocessorMaxWorkers: 0 },
@@ -82,7 +93,45 @@ export default defineConfig(({ command, mode }) => {
       },
     },
     optimizeDeps: {
-      exclude: ["vue", "kui-vue", "@vue/compiler-sfc"],
+      include: ["yjs", "y-protocols/awareness"],
+      // @kui-editor/* 是本地 link 包：把 Tiptap / ProseMirror 从预构建中排除，
+      // 让外壳与 core 引用同一份源码模块，避免优化分块内嵌副本导致多实例（ProseMirror 双重类）。
+      exclude: [
+        "vue",
+        "kui-vue",
+        "@vue/compiler-sfc",
+        "@tiptap/core",
+        "@tiptap/pm",
+        "@tiptap/vue-3",
+        "@tiptap/react",
+        "@tiptap/starter-kit",
+        "@tiptap/extensions",
+        "@tiptap/suggestion",
+        "@tiptap/extension-collaboration",
+        "@tiptap/extension-collaboration-caret",
+        "@tiptap/extension-color",
+        "@tiptap/extension-highlight",
+        "@tiptap/extension-image",
+        "@tiptap/extension-list",
+        "@tiptap/extension-mention",
+        "@tiptap/extension-table",
+        "@tiptap/extension-text-align",
+        "@tiptap/extension-text-style",
+        "prosemirror-changeset",
+        "prosemirror-commands",
+        "prosemirror-dropcursor",
+        "prosemirror-gapcursor",
+        "prosemirror-history",
+        "prosemirror-inputrules",
+        "prosemirror-keymap",
+        "prosemirror-model",
+        "prosemirror-schema-list",
+        "prosemirror-state",
+        "prosemirror-tables",
+        "prosemirror-transform",
+        "prosemirror-view",
+        "y-prosemirror",
+      ],
     },
   };
 });

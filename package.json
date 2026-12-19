@@ -150,6 +150,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@kui-editor/vue": "link:../kui-editor/packages/vue",
     "@playwright/test": "^1.65.1",
     "@stackblitz/sdk": "^1.11.1",
     "@types/babel__core": "^7.20.5",

@@ -191,6 +191,9 @@ importers:
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.15.0)
+      '@kui-editor/vue':
+        specifier: link:../kui-editor/packages/vue
+        version: link:../kui-editor/packages/vue
       '@playwright/test':
         specifier: ^1.65.1
         version: 1.65.1
