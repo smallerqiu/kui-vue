@@ -81,7 +81,7 @@
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
 | modelValue | 受控值，使用 `v-model` 双向绑定 | `string \| JSONContent` | - |
-| defaultValue | 非受控初始内容 | `string \| JSONContent` | - |
+| value | 非受控初始内容 | `string \| JSONContent` | - |
 | format | 值的输出格式 | `"html" \| "json"` | html |
 | placeholder | 空文档时的占位提示 | `string` | 语言包默认文案 |
 | readOnly | 只读，隐藏工具栏且内容不可编辑 | `boolean` | false |

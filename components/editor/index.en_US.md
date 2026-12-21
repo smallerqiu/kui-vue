@@ -81,7 +81,7 @@ A rich text editor built on TipTap v3 with a toolbar, link panel, image upload a
 | Property | Description | Type | Default |
 | --- | --- | --- | --- |
 | modelValue | Bound value, used with `v-model` | `string \| JSONContent` | - |
-| defaultValue | Initial content for uncontrolled usage | `string \| JSONContent` | - |
+| value | Initial content for uncontrolled usage | `string \| JSONContent` | - |
 | format | Output format of the bound value | `"html" \| "json"` | html |
 | placeholder | Placeholder shown while the document is empty | `string` | Localized default |
 | readOnly | Read-only mode hides the toolbar and blocks editing | `boolean` | false |
